@@ -9,7 +9,8 @@
  * - La numeración corresponde al ranking real
  */
 import { ref, onMounted } from 'vue'
-import { obtenerProductos } from '../services/productosService'
+import { obtenerProductos } from '@/services/productosService'
+import { obtenerImagen } from '@/utils/images'
 
 const ultimosTres = ref([])
 const cargando = ref(true)
@@ -81,7 +82,7 @@ onMounted(async () => {
 
         <!-- Imagen del producto -->
         <td class="col-imagen">
-          <img :src="producto.foto" :alt="producto.nombre" />
+          <img :src="obtenerImagen(producto.foto)" :alt="producto.nombre" />
         </td>
 
         <!-- Nombre del producto -->        

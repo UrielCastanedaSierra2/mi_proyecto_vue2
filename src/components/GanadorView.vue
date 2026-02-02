@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import { obtenerProductos } from '../services/productosService'
+import { obtenerProductos } from '@/services/productosService'
+import { obtenerImagen } from '@/utils/images'
 
 // Estados reactivos
 const productoGanador = ref(null)
@@ -22,6 +23,12 @@ onMounted(async () => {
     cargando.value = false
   }
 })
+
+/*
+const obtenerImagen = (foto) => {
+  return `/imagenes/productos/${foto}`
+}
+*/
 </script>
 
 <template>
@@ -33,7 +40,7 @@ onMounted(async () => {
 
     <article v-if="productoGanador" class="tarjeta-producto">
       <img
-        :src="productoGanador.foto"
+        :src="obtenerImagen(productoGanador.foto)"
         :alt="productoGanador.nombre"
       />
       <h3>{{ productoGanador.nombre }}</h3>
